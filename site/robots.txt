@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hojokin-navi.pages.dev/sitemap.xml

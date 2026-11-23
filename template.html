@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="愛知・岐阜・三重・静岡と国の、中小企業・個人事業主・農家が使える補助金・助成金を、締切・上限額・問い合わせ先つきで毎週更新。市町村の公式ページで確認した情報をまとめています。">
+<meta property="og:title" content="東海 補助金ナビ">
+<meta property="og:description" content="愛知・岐阜・三重・静岡と国の補助金・助成金を、締切・上限額・問い合わせ先つきでまとめた一覧。毎週更新。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://hojokin-navi.pages.dev/">
+
+<title>東海 補助金ナビ｜国・愛知・岐阜・三重・静岡の中小企業・個人事業主向け</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f2;--card:#fff;--ink:#1b211f;--sub:#5b6460;--line:#e1e4de;--accent:#1f6f5c;--accent-soft:#e2f0ea;
+--open:#1f7a3d;--open-bg:#e2f3e6;--soon:#c2410c;--soon-bg:#fdebdc;--wait:#3b5bab;--wait-bg:#e6ecf8;--closed:#6b7280;--closed-bg:#eef0f2;--check:#a3266a;--check-bg:#fbe6f1;--new:#b45309;--new-bg:#fff3c4}
+@media (prefers-color-scheme:dark){:root{--bg:#131615;--card:#1c201f;--ink:#e9ece9;--sub:#a1aaa6;--line:#2d3331;--accent:#5cc4a6;--accent-soft:#1d332d;
+--open:#6fd38d;--open-bg:#1b3223;--soon:#f5a26a;--soon-bg:#3b2414;--wait:#93abea;--wait-bg:#1f2740;--closed:#9aa1aa;--closed-bg:#262a2f;--check:#ef8cc0;--check-bg:#3a1d2c;--new:#f6cf6a;--new-bg:#3a3010}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
+header{background:var(--accent);color:#fff;padding:26px 18px 20px}
+@media (prefers-color-scheme:dark){header{background:#173f35}}
+.wrap{max-width:980px;margin:0 auto}
+h1{margin:0;font-size:25px;letter-spacing:.03em}
+header p{margin:4px 0 0;opacity:.93;font-size:14px}
+.upd{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 12px;font-size:13px}
+main{padding:14px 14px 40px}
+h2.sec{font-size:17px;margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
+h2.sec small{font-size:12px;color:var(--sub);font-weight:400}
+/* 締切が近い */
+.soonbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.mini{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--soon);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.mini:hover{border-color:var(--soon)}
+.mini .dd{font-size:22px;font-weight:700;color:var(--soon);line-height:1.2}
+.mini .dd span{font-size:13px;font-weight:500}
+.mini .nm{font-size:14px;font-weight:700;margin-top:4px;line-height:1.45}
+.mini .mx{font-size:12.5px;color:var(--sub);margin-top:2px}
+/* しぼりこみ */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:18px}
+.ftop{display:flex;gap:8px;align-items:center;padding:10px 12px;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:180px;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.toggle{border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.fbody{padding:0 12px 10px;border-top:1px solid var(--line)}
+.fbody[hidden]{display:none}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
+.row label{font-size:12px;color:var(--sub);width:100%;font-weight:700}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#0f1a17}}
+.now{font-size:13px;color:var(--sub);padding:0 12px 10px}
+.now b{color:var(--ink)}
+.reset{background:none;border:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:0 4px}
+.count{font-size:14px;color:var(--sub);margin:16px 2px 8px}
+.count b{color:var(--ink);font-size:18px}
+/* カード */
+.list{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;scroll-margin-top:12px}
+.card.flash{outline:3px solid var(--soon)}
+.head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.when{flex:none;text-align:center;border-radius:10px;padding:6px 10px;min-width:92px}
+.when .l{font-size:11px;display:block}
+.when .v{font-size:16px;font-weight:700;display:block;line-height:1.3}
+.s-open{color:var(--open);background:var(--open-bg)}.s-soon{color:var(--soon);background:var(--soon-bg)}
+.s-wait{color:var(--wait);background:var(--wait-bg)}.s-closed{color:var(--closed);background:var(--closed-bg)}.s-check{color:var(--check);background:var(--check-bg)}
+.top{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.pill{font-size:12px;border-radius:6px;padding:1px 8px;font-weight:500}
+.area{color:var(--accent);background:var(--accent-soft)}
+.gyo{font-weight:700;color:#7a4b00;background:#fbecc8}
+@media (prefers-color-scheme:dark){.gyo{color:#f3cf7e;background:#3a2c10}}
+.newb{font-weight:700;color:var(--new);background:var(--new-bg)}
+.card h3{font-size:17px;margin:2px 0 4px;line-height:1.5}
+.card p.sum{margin:4px 0 8px;font-size:15px}
+.money{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.money div{background:var(--bg);border-radius:10px;padding:6px 10px;flex:1;min-width:140px}
+.money span{display:block;font-size:11.5px;color:var(--sub)}
+.money b{font-size:15px}
+.meta{font-size:14px;margin:6px 0 0}
+.meta div{display:flex;gap:8px}
+.meta dt{color:var(--sub);flex:none;width:3.2em}
+.meta dd{margin:0}
+.note{font-size:14px;color:var(--soon);background:var(--soon-bg);border-radius:8px;padding:6px 10px;margin-top:8px}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:11.5px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12.5px;color:var(--sub)}
+.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:500}
+@media (prefers-color-scheme:dark){.go{color:#0f1a17}}
+a{color:var(--accent)}
+.empty{text-align:center;color:var(--sub);padding:30px;background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+.disc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--sub);margin-top:24px}
+.disc b{color:var(--ink)}
+.disc ul{margin:6px 0 0;padding-left:1.2em}
+footer{padding:0 16px 30px;font-size:12px;color:var(--sub)}
+@media (max-width:560px){.head{flex-direction:column-reverse}.when{display:flex;gap:8px;align-items:baseline;min-width:0;padding:4px 10px}.when .l{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>東海 補助金ナビ</h1>
+<p>国・愛知・岐阜・三重・静岡の補助金を、中小企業・個人事業主・農家むけにまとめました。</p>
+<span class="upd" id="upd"></span>
+</div></header>
+<main class="wrap">
+
+<h2 class="sec">⏰ 締切が近い補助金 <small>3週間以内・早い順</small></h2>
+<div class="soonbox" id="soon"></div>
+
+<div class="filters">
+ <div class="ftop">
+  <input type="search" id="q" placeholder="キーワード（例：HP、ロボット、創業、名古屋市）">
+  <button class="toggle" id="tg" aria-expanded="false">条件でしぼる ▾</button>
+ </div>
+ <div class="now" id="now"></div>
+ <div class="fbody" id="fb" hidden>
+  <div class="row"><label>受付状況</label><span id="f-status"></span></div>
+  <div class="row"><label>地域</label><span id="f-area"></span></div>
+  <div class="row"><label>業種</label><span id="f-gyoshu"></span></div>
+  <div class="row"><label>使いみち</label><span id="f-tag"></span></div>
+ </div>
+</div>
+
+<div class="count" id="count"></div>
+<div class="list" id="list"></div>
+
+<div class="disc">
+<b>ご利用にあたって</b>
+<ul>
+<li>載せているのは要点だけです。申請の前に、必ず各制度の公式ページ・公募要領で最新の内容をご確認ください。予算に達すると期間内でも締め切られることがあります。</li>
+<li>「要確認」は、公式ページに記載がない、または公式の発表がまだないものです。申請前に「問合せ」の窓口へご確認ください。</li>
+<li>受付状況は、締切日と今日の日付から自動で表示しています。</li>
+<li>農業の補助金は、市町村の農政担当・JA・県の農林事務所が窓口のものが多く、「認定農業者」「認定新規就農者」などが条件になることがあります。まずは市町村に相談を。</li>
+<li>「業種」で農業などを選ぶと、その業種専用の制度が先に、どの業種でも使える制度があとに出ます。</li>
+<li>個別の申請書類の作成や代理申請は行っていません。相談先は、お近くの商工会・商工会議所、よろず支援拠点などです。</li>
+</ul>
+</div>
+</main>
+<footer class="wrap">運営：合同会社オールエージェント（あらゆる業種のバックオフィス支援）</footer>
+<script>
+const DATA = __DATA__;
+const AREAS=["すべて","国","愛知","岐阜","三重","静岡"];
+const GYOSHU=["すべて","農業","製造業・物流","団体"];
+const TAGS=["すべて","IT・DX","設備投資","省力化","販路開拓","創業","就農","農業機械","鳥獣対策","賃上げ","人材・働き方","省エネ","物価高騰","事業承継","新事業","融資","地域"];
+const STATUS=["受付中","予定・要確認","受付終了（次回待ち）","すべて"];
+const DEF={area:"すべて",gyoshu:"すべて",tag:"すべて",status:"受付中"};
+const st={...DEF,q:""};
+try{const s=JSON.parse(localStorage.getItem("hojo-filter")||"null");if(s)Object.assign(st,s,{q:""});}catch(e){}
+const today=new Date();today.setHours(0,0,0,0);
+const d=s=>{if(!s)return null;const[y,m,dd]=s.split("-").map(Number);return new Date(y,m-1,dd)};
+const W="日月火水木金土";
+const fmt=s=>{const x=d(s);return x?`${x.getMonth()+1}/${x.getDate()}（${W[x.getDay()]}）`:""};
+const fmtY=s=>{const x=d(s);return x?`${x.getFullYear()}/${x.getMonth()+1}/${x.getDate()}`:""};
+const daysTo=s=>Math.round((d(s)-today)/864e5);
+function status(it){
+ const s=d(it.start),e=d(it.end);
+ if(e&&e<today)return{k:"closed",l:"受付終了",v:"次回待ち",g:"受付終了（次回待ち）"};
+ if(it.status==="随時")return{k:"open",l:"受付",v:"随時",g:"受付中"};
+ if(it.status==="予定")return{k:"wait",l:"公募",v:"予定",g:"予定・要確認"};
+ if(it.status==="要確認")return{k:"check",l:"日程",v:"要確認",g:"予定・要確認"};
+ if(s&&s>today){const n=daysTo(it.start);return{k:"wait",l:`${fmt(it.start)}から受付`,v:`あと${n}日`,g:"受付中"}}
+ if(e){const n=daysTo(it.end);
+  if(n<=21)return{k:"soon",l:`締切 ${fmt(it.end)}`,v:n===0?"今日まで":`あと${n}日`,g:"受付中",n};
+  return{k:"open",l:"締切",v:fmt(it.end),g:"受付中"}}
+ return{k:"open",l:"受付",v:"受付中",g:"受付中"};
+}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function chips(id,arr,key){
+ const el=document.getElementById(id);el.innerHTML="";
+ arr.forEach(v=>{const b=document.createElement("button");b.className="chip";b.textContent=v;b.setAttribute("aria-pressed",st[key]===v);
+  b.onclick=()=>{st[key]=v;save();render()};el.appendChild(b)});
+}
+function save(){try{localStorage.setItem("hojo-filter",JSON.stringify({area:st.area,gyoshu:st.gyoshu,tag:st.tag,status:st.status}))}catch(e){}}
+const gyoOK=i=>st.gyoshu==="すべて"||(i.gyoshu||[]).includes(st.gyoshu)||(i.gyoshu||[]).includes("全業種");
+const only=i=>st.gyoshu!=="すべて"&&(i.gyoshu||[]).includes(st.gyoshu)?0:1;
+const isNew=i=>i.added&&daysTo(i.added)>=-14;
+const where=i=>i.area==="国"?"国（全国）":`${i.area}${i.city&&i.city!=="県"?"・"+i.city:"県"}`;
+const ITEMS=DATA.items.map(it=>({...it,_s:status(it)}));
+
+function renderSoon(){
+ const s=ITEMS.filter(i=>i._s.k==="soon").sort((a,b)=>a.end.localeCompare(b.end));
+ const el=document.getElementById("soon");
+ if(!s.length){el.innerHTML=`<div class="empty">3週間以内に締切の補助金はいまありません。</div>`;return}
+ el.innerHTML=s.map(i=>`<button class="mini" data-id="${esc(i.id)}"><div class="dd">${i._s.n===0?"今日":i._s.n}<span>${i._s.n===0?"締切":"日後に締切"}（${fmt(i.end)}）</span></div><div class="nm">${esc(i.name)}</div><div class="mx">${esc(where(i))}｜上限 ${esc(i.max)}</div></button>`).join("");
+ el.querySelectorAll(".mini").forEach(b=>b.onclick=()=>jump(b.dataset.id));
+}
+function jump(id){
+ Object.assign(st,DEF);st.q="";document.getElementById("q").value="";save();render();
+ const c=document.getElementById("c-"+id);if(!c)return;
+ c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1800);
+}
+function render(){
+ chips("f-area",AREAS,"area");chips("f-gyoshu",GYOSHU,"gyoshu");chips("f-tag",TAGS,"tag");chips("f-status",STATUS,"status");
+ const conds=[st.status,st.area!=="すべて"&&st.area,st.gyoshu!=="すべて"&&st.gyoshu,st.tag!=="すべて"&&st.tag].filter(Boolean);
+ const changed=st.area!==DEF.area||st.gyoshu!==DEF.gyoshu||st.tag!==DEF.tag||st.status!==DEF.status;
+ document.getElementById("now").innerHTML=`表示中：<b>${conds.map(esc).join("・")}</b>${changed?` <button class="reset" id="rs">条件をもどす</button>`:""}`;
+ if(changed)document.getElementById("rs").onclick=()=>{Object.assign(st,DEF);save();render()};
+ const q=st.q.trim().toLowerCase();
+ let list=ITEMS.filter(i=>(st.area==="すべて"||i.area===st.area)&&gyoOK(i)&&(st.tag==="すべて"||i.tags.includes(st.tag))&&(st.status==="すべて"||i._s.g===st.status)
+  &&(!q||[i.name,i.city,i.org,i.summary,i.target,i.note,i.contact,i.tags.join(" ")].join(" ").toLowerCase().includes(q)));
+ const order={soon:0,open:1,wait:2,check:3,closed:4};
+ list.sort((a,b)=>{const g=only(a)-only(b);if(g)return g;const o=order[a._s.k]-order[b._s.k];if(o)return o;
+  const ae=a.end||"9999",be=b.end||"9999";return a._s.k==="closed"?be.localeCompare(ae):ae.localeCompare(be)});
+ document.getElementById("count").innerHTML=`<b>${list.length}</b> 件（締切が近い順）`;
+ const el=document.getElementById("list");
+ if(!list.length){el.innerHTML=`<div class="empty">条件に合う補助金がありません。「受付状況」を「すべて」にすると、終了したもの（来年度の目安）も見られます。</div>`;return}
+ el.innerHTML=list.map(i=>{
+  const period=(i.start||i.end)?`${fmtY(i.start)||""}${i.start?" 〜 ":"〜 "}${fmtY(i.end)||(i.status==="随時"?"随時":"未定")}`:(i.status==="随時"?"随時":"未定");
+  return `<article class="card" id="c-${esc(i.id)}">
+  <div class="head"><div>
+   <div class="top">${isNew(i)?`<span class="pill newb">NEW</span>`:""}<span class="pill area">${esc(where(i))}</span>${(i.gyoshu||[]).filter(g=>g!=="全業種").map(g=>`<span class="pill gyo">${esc(g)}むけ</span>`).join("")}</div>
+   <h3>${esc(i.name)}</h3></div>
+   <div class="when s-${i._s.k}"><span class="l">${esc(i._s.l)}</span><span class="v">${esc(i._s.v)}</span></div>
+  </div>
+  <p class="sum">${esc(i.summary)}</p>
+  <div class="money"><div><span>もらえる上限</span><b>${esc(i.max)}</b></div><div><span>補助率</span><b>${esc(i.rate)}</b></div></div>
+  <dl class="meta"><div><dt>対象</dt><dd>${esc(i.target)}</dd></div><div><dt>期間</dt><dd>${esc(period)}</dd></div><div><dt>問合せ</dt><dd>${esc(i.contact||"公式ページをご確認ください")}</dd></div></dl>
+  ${i.note?`<div class="note">⚠ ${esc(i.note)}</div>`:""}
+  <div class="tags">${i.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+  <div class="foot"><span>${esc(i.org)}｜確認日 ${fmtY(i.checked)}</span><a class="go" href="${esc(i.url)}" target="_blank" rel="noopener">公式・詳細を見る →</a></div>
+ </article>`}).join("");
+}
+const open=ITEMS.filter(i=>i._s.g==="受付中").length;
+const nw=ITEMS.filter(isNew).length;
+document.getElementById("upd").textContent=`${fmtY(DATA.updated)} 更新｜受付中 ${open}件${nw?`｜新着 ${nw}件`:""}｜掲載 ${ITEMS.length}件`;
+document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;render()});
+const tg=document.getElementById("tg"),fb=document.getElementById("fb");
+tg.onclick=()=>{fb.hidden=!fb.hidden;tg.setAttribute("aria-expanded",!fb.hidden);tg.textContent=fb.hidden?"条件でしぼる ▾":"とじる ▴"};
+if(window.innerWidth>760){fb.hidden=false;tg.textContent="とじる ▴";tg.setAttribute("aria-expanded","true")}
+renderSoon();render();
+</script>
+</body>
+</html>
